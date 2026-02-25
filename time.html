@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Διάλογος για τον Χρόνο</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f2f6ff;
+padding:25px;
+text-align:center;
+}
+
+.container{
+background:white;
+max-width:900px;
+margin:auto;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.dialogue{
+text-align:left;
+font-size:18px;
+line-height:1.7;
+}
+
+button{
+margin:4px;
+padding:6px 10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#d9e6ff;
+}
+
+.correct{background:#b8f5c2 !important;}
+.wrong{background:#ffb8b8 !important;}
+
+#score{
+margin-top:20px;
+font-weight:bold;
+font-size:18px;
+}
+
+#creator{
+margin-top:25px;
+font-size:13px;
+color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>📜 Μια Συζήτηση για τον Χρόνο</h1>
+
+<div class="dialogue">
+
+<p><strong>Γιάννης:</strong> Ο παππούς λέει ότι η οικογένειά μας ζει εδώ <span id="q1"></span>.</p>
+
+<p><strong>Μαρία:</strong> Δεν σε έχω δει <span id="q2"></span>!</p>
+
+<p><strong>Γιάννης:</strong> Μην ανησυχείς, <span id="q3"></span> όλα βελτιώνονται.</p>
+
+<p><strong>Μαρία:</strong> Μερικά πράγματα συμβαίνουν <span id="q4"></span> και μας αιφνιδιάζουν.</p>
+
+<p><strong>Γιάννης:</strong> Κάποια θέματα θα τα λύσουμε <span id="q5"></span>.</p>
+
+<p><strong>Μαρία:</strong> Ο μπαμπάς λέει ότι <span id="q6"></span>.</p>
+
+<p><strong>Γιάννης:</strong> Και η γιαγιά πάντα λέει <span id="q7"></span> όταν τελειώνουν οι γιορτές.</p>
+
+<p><strong>Μαρία:</strong> Να θυμάσαι, <span id="q8"></span>· μην σπαταλάς τον χρόνο σου!</p>
+
+<p><strong>Γιάννης:</strong> <span id="q9"></span> θα δεις διαφορά στη μελέτη σου.</p>
+
+<p><strong>Μαρία:</strong> Ο δάσκαλος είπε: «<span id="q10"></span>» για εκείνον που λέει ψέματα.</p>
+
+<p><strong>Γιάννης:</strong> Και όπως λένε, <span id="q11"></span>.</p>
+
+<p><strong>Μαρία:</strong> Αν δεν τον θέλεις, <span id="q12"></span>!</p>
+
+<p><strong>Γιάννης:</strong> Εγώ σου εύχομαι <span id="q13"></span>!</p>
+
+<p><strong>Μαρία:</strong> Κι εγώ σου λέω από τώρα <span id="q14"></span>!</p>
+
+<p><strong>Γιάννης:</strong> Όταν έρθει <span id="q15"></span>, όλα θα γίνουν όπως πρέπει.</p>
+
+</div>
+
+<div id="score"></div>
+<button onclick="restart()">🔄 Ξαναπροσπάθησε</button>
+
+<div id="creator">
+Δημιουργός: ΧΑΡΑΛΑΜΠΟΣ ΔΙΑΜΑΝΤΗΣ
+</div>
+
+</div>
+
+<script>
+
+let score=0;
+
+const data=[
+{id:"q1", correct:"προ αμνημονεύτων χρόνων", options:["προ αμνημονεύτων χρόνων","εν ευθέτω χρόνω"]},
+{id:"q2", correct:"χρόνια και ζαμάνια", options:["χρόνια και ζαμάνια","χρόνου φείδου"]},
+{id:"q3", correct:"συν τω χρόνω", options:["συν τω χρόνω","πάρ’ τονε στο γάμο σου να σου πει και του χρόνου"]},
+{id:"q4", correct:"σε ανύποπτο χρόνο", options:["σε ανύποπτο χρόνο","χρόνια πολλά!"]},
+{id:"q5", correct:"εκτός τόπου και χρόνου", options:["εκτός τόπου και χρόνου","ο χρόνος είναι χρήμα"]},
+{id:"q6", correct:"ο χρόνος είναι χρήμα", options:["ο χρόνος είναι χρήμα","και του χρόνου!"]},
+{id:"q7", correct:"και του χρόνου!", options:["και του χρόνου!","όσα φέρνει η ώρα δεν τα φέρνει ο χρόνος"]},
+{id:"q8", correct:"χρόνου φείδου", options:["χρόνου φείδου","χρόνια και ζαμάνια"]},
+{id:"q9", correct:"χρόνο με το χρόνο", options:["χρόνο με το χρόνο","σε ανύποπτο χρόνο"]},
+{id:"q10", correct:"ο κλέφτης και ο ψεύτης τον πρώτο χρόνο χαίρονται", options:["ο κλέφτης και ο ψεύτης τον πρώτο χρόνο χαίρονται","χρόνια πολλά!"]},
+{id:"q11", correct:"όσα φέρνει η ώρα δεν τα φέρνει ο χρόνος", options:["όσα φέρνει η ώρα δεν τα φέρνει ο χρόνος","εν ευθέτω χρόνω"]},
+{id:"q12", correct:"πάρ’ τονε στο γάμο σου να σου πει και του χρόνου", options:["πάρ’ τονε στο γάμο σου να σου πει και του χρόνου","συν τω χρόνω"]},
+{id:"q13", correct:"χρόνια πολλά!", options:["χρόνια πολλά!","εκτός τόπου και χρόνου"]},
+{id:"q14", correct:"και του χρόνου!", options:["και του χρόνου!","προ αμνημονεύτων χρόνων"]},
+{id:"q15", correct:"το πλήρωμα του χρόνου", options:["το πλήρωμα του χρόνου","χρόνια πολλά!"]}
+];
+
+function loadGame(){
+score=0;
+document.getElementById("score").innerHTML="";
+data.forEach(q=>{
+let span=document.getElementById(q.id);
+span.innerHTML="";
+q.options.sort(()=>Math.random()-0.5);
+q.options.forEach(opt=>{
+let btn=document.createElement("button");
+btn.innerHTML=opt;
+btn.onclick=function(){
+if(btn.disabled)return;
+let buttons=span.querySelectorAll("button");
+buttons.forEach(b=>b.disabled=true);
+if(opt===q.correct){
+btn.classList.add("correct");
+score++;
+}else{
+btn.classList.add("wrong");
+buttons.forEach(b=>{
+if(b.innerHTML===q.correct){
+b.classList.add("correct");
+}
+});
+}
+updateScore();
+};
+span.appendChild(btn);
+});
+});
+}
+
+function updateScore(){
+document.getElementById("score").innerHTML="Βαθμολογία: "+score+" / "+data.length;
+if(score===data.length){
+document.getElementById("score").innerHTML+=" 🎉 Εξαιρετικά! Κατάλαβες όλες τις φράσεις!";
+}
+}
+
+function restart(){
+loadGame();
+}
+
+loadGame();
+
+</script>
+
+</body>
+</html>
